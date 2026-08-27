@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+*.key
+*.benchveil.zip
+comparison.*
+
+dist/
+build/

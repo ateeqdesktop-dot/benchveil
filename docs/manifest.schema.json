@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ateeqdesktop-dot/benchveil/blob/main/docs/manifest.schema.json",
+  "title": "Benchveil v1 manifest",
+  "type": "object",
+  "required": ["schema", "name", "created_by", "privacy", "environment_digest", "run", "policy", "files"],
+  "properties": {
+    "schema": {"const": "benchveil/v1"},
+    "name": {"type": "string", "minLength": 1},
+    "created_by": {"type": "string", "minLength": 1},
+    "privacy": {"const": "case_ids_only"},
+    "environment_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "run": {"type": "object", "required": ["run_id", "evaluator", "model", "cases"]},
+    "policy": {"type": "object"},
+    "files": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "signature": {"type": ["object", "null"]}
+  },
+  "additionalProperties": true
+}

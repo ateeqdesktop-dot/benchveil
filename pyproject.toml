@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "benchveil"
+version = "0.1.0"
+description = "Privacy-first, verifiable benchmark bundles for AI agent evaluations"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Ateeq Ghanam"}]
+license = {text = "Apache-2.0"}
+keywords = ["ai", "agents", "evaluation", "benchmarks", "privacy", "reproducibility", "github-actions"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Software Development :: Testing"]
+dependencies = []
+
+[project.optional-dependencies]
+signing = ["cryptography>=42"]
+test = ["pytest>=8"]
+
+[project.scripts]
+benchveil = "benchveil.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/benchveil"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

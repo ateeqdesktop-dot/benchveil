@@ -1,0 +1,1 @@
+{"min_pass_rate": 0.90, "max_error_rate": 0.05, "max_regression": {"quality": 0.03, "groundedness": 0.03}}

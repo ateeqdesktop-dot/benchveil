@@ -1,0 +1,26 @@
+name: Benchveil comparison
+description: Compare privacy-safe AI agent benchmark runs and emit CI reports
+inputs:
+  baseline:
+    description: Baseline JSON run
+    required: true
+  candidate:
+    description: Candidate JSON run
+    required: true
+  policy:
+    description: Policy JSON
+    required: true
+  output:
+    description: Comparison output path
+    required: false
+    default: benchveil-comparison.json
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        python -m pip install --quiet benchveil
+        benchveil compare "${{ inputs.baseline }}" "${{ inputs.candidate }}" \
+          --policy "${{ inputs.policy }}" \
+          --output "${{ inputs.output }}"
+        benchveil report "${{ inputs.output }}" --format sarif benchveil.sarif

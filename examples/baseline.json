@@ -1,0 +1,12 @@
+{
+  "environment": {"python": "3.11", "agent": "demo"},
+  "run": {
+    "run_id": "baseline-2026-08-27",
+    "evaluator": "fixture-evaluator",
+    "model": "local-fixture",
+    "cases": [
+      {"identity": "support/refund", "input": "private customer prompt", "output": "private model answer", "status": "pass", "scores": {"quality": 0.94, "groundedness": 0.91}},
+      {"identity": "support/shipping", "input": "private customer prompt", "output": "private model answer", "status": "pass", "scores": {"quality": 0.92, "groundedness": 0.90}}
+    ]
+  }
+}

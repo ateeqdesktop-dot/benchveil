@@ -1,0 +1,7 @@
+{
+  "run_id": "candidate-2026-08-27",
+  "cases": [
+    {"status": "pass", "scores": {"quality": 0.93, "groundedness": 0.90}},
+    {"status": "pass", "scores": {"quality": 0.91, "groundedness": 0.89}}
+  ]
+}
